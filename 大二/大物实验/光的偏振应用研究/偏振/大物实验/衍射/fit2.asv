@@ -1,0 +1,35 @@
+% ===============================
+% f = a*V1 + b 拟合及绘图
+% ===============================
+
+% 实验数据
+V1 = [53.18 41.96 51.27 30.85 43.19 67.26 55.63 45.52 74.98];  % cm/s
+f  = [-0.0128024 -0.007386 -0.0137872 -0.0007386 -0.003693 ...
+      -0.0669664 -0.013541 -0.0155106 -0.0403768];             % N
+
+% 一次多项式拟合（f = a*V1 + b）
+p = polyfit(V1, f, 1);
+
+% 拟合参数
+a = p(1);
+b = p(2);
+fprintf('拟合方程：f = %.6e * V1 + (%.6e)\n', a, b);
+
+% 计算拟合值
+V1_fit = linspace(min(V1), max(V1), 200);
+f_fit = polyval(p, V1_fit);
+
+% 绘图
+figure;
+scatter(V1, f, 60, 'bo', 'filled'); hold on;
+plot(V1_fit, f_fit, 'r-', 'LineWidth', 1.8);
+grid on;
+xlabel('V_1 (cm/s)');
+ylabel('f (N)');
+title('f - V_1 一次多项式拟合曲线');
+legend('实验数据', '线性拟合', 'Location', 'best');
+
+% 显示拟合优度 R²
+f_pred = polyval(p, V1);
+R2 = 1 - sum((f - f_pred).^2) / sum((f - mean(f)).^2);
+text(mean(V1), mean(f), sprintf('R^2 = %.4f', R2), 'FontSize', 10, 'Color', 'k');
